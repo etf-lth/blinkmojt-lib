@@ -5,7 +5,6 @@
 #define NUM_LEDS 10
 
 
-void setLeds(struct LED_s *leds, uint8_t n);
 static void spi_set_preamble(uint8_t val);
 
 
@@ -14,7 +13,7 @@ void ledInit(void)
     void bb_spi_init();
 }
 
-void setLed(uint8_t num, struct LED_s color)
+void ledSetColor(uint8_t num, struct LED color)
 {
     if (num > NUM_LEDS) return;
 
@@ -27,7 +26,7 @@ void setLed(uint8_t num, struct LED_s color)
 }
 
 
-void setLeds(struct LED_s *leds, uint8_t n)
+void ledSetColors(struct LED *leds, uint8_t n)
 {
     if (n > NUM_LEDS) return;
     spi_set_preamble(0x00);
